@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chemical Calculator</title>
+
+<style>
+body{
+    font-family:Arial;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#0f172a;
+    color:white;
+}
+
+.container{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 0 20px black;
+}
+
+input{
+    padding:10px;
+    width:200px;
+    border:none;
+    border-radius:8px;
+    margin:10px;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    background:#22c55e;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#16a34a;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🧪 Chemical Calculator</h2>
+    <p>Enter Formula (e.g. H2O, CO2, NaCl)</p>
+
+    <input type="text" id="formula" placeholder="Enter formula">
+    <br>
+    <button onclick="calculate()">Calculate</button>
+
+    <h3 id="result"></h3>
+</div>
+
+<script>
+const atomicMass = {
+    H:1, O:16, C:12, Na:23, Cl:35.5, N:14, S:32, K:39, Ca:40
+};
+
+function calculate(){
+    let formula = document.getElementById("formula").value;
+    let total = 0;
+
+    let regex = /([A-Z][a-z]?)(\d*)/g;
+    let match;
+
+    while((match = regex.exec(formula)) !== null){
+        let element = match[1];
+        let count = parseInt(match[2]) || 1;
+
+        if(atomicMass[element]){
+            total += atomicMass[element] * count;
+        }else{
+            document.getElementById("result").innerText = "Unknown element: " + element;
+            return;
+        }
+    }
+
+    document.getElementById("result").innerText = "Molar Mass = " + total + " g/mol";
+}
+</script>
+
+</body>
+</html>
